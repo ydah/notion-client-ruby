@@ -27,5 +27,6 @@ jobs:
         with:
           commit-message: "chore(spec): sync Notion OpenAPI"
           title: "chore(spec): sync Notion OpenAPI"
-          branch: chore/spec-sync
+          # Existing branches require a PR, so each new spec needs its own branch.
+          branch: chore/spec-sync-${{ hashFiles('codegen/openapi.json') }}
           body-path: /tmp/openapi-report.md
