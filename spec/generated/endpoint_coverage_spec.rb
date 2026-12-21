@@ -6,7 +6,7 @@ RSpec.describe "generated endpoint coverage" do
   it "covers every OpenAPI operation" do
     count = Notion::Generated::RESOURCES.values.sum { |endpoint| endpoint.operations.length }
 
-    expect(count).to eq(61)
+    expect(count).to eq(70)
   end
 
   it "exposes required path keywords and sends every HTTP shape" do

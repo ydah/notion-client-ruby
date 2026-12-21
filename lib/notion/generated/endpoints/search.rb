@@ -6,7 +6,7 @@ module Notion
   module Generated
     module Endpoints
       class Search < Notion::Endpoints::Base
-      operation :search, :post, "/v1/search", path: [], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: [], variants: [], enums: {}, max_lengths: {} }
+      operation :search, :post, "/v1/search", path: [], query: ["filter_properties"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: [], variants: [], enums: {}, max_lengths: {} }
 
     # Search by title
     # @see https://developers.notion.com/reference/post-search

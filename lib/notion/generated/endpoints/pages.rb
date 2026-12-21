@@ -6,13 +6,13 @@ module Notion
   module Generated
     module Endpoints
       class Pages < Notion::Endpoints::Base
-      operation :create, :post, "/v1/pages", path: [], query: ["filter_properties"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["parent"], variants: [["parent"]], enums: {}, max_lengths: {} }
+      operation :create, :post, "/v1/pages", path: [], query: ["filter_properties"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["parent"], variants: [["parent"]], enums: {"markdown_version" => ["v1", "v2"]}, max_lengths: {} }
       operation :retrieve, :get, "/v1/pages/{page_id}", path: ["page_id"], query: ["filter_properties"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
       operation :update, :patch, "/v1/pages/{page_id}", path: ["page_id"], query: ["filter_properties"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: [], variants: [], enums: {}, max_lengths: {} }
-      operation :move, :post, "/v1/pages/{page_id}/move", path: ["page_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["parent"], variants: [["parent"]], enums: {}, max_lengths: {} }
+      operation :move, :post, "/v1/pages/{page_id}/move", path: ["page_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["parent"], variants: [["parent"]], enums: {"missing_properties" => ["add", "omit"]}, max_lengths: {} }
       operation :retrieve_property, :get, "/v1/pages/{page_id}/properties/{property_id}", path: ["page_id", "property_id"], query: ["start_cursor", "page_size"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
-      operation :markdown, :get, "/v1/pages/{page_id}/markdown", path: ["page_id"], query: ["include_transcript"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
-      operation :update_markdown, :patch, "/v1/pages/{page_id}/markdown", path: ["page_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["type"], variants: [["type", "insert_content"], ["type", "replace_content_range"], ["type", "update_content"], ["type", "replace_content"]], enums: {}, max_lengths: {} }
+      operation :markdown, :get, "/v1/pages/{page_id}/markdown", path: ["page_id"], query: ["include_transcript", "markdown_version"], query_rules: { required: [], enums: {"markdown_version" => ["v1", "v2"]}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
+      operation :update_markdown, :patch, "/v1/pages/{page_id}/markdown", path: ["page_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["type"], variants: [["type", "insert_content"], ["type", "replace_content_range"], ["type", "update_content"], ["type", "replace_content"]], enums: {"markdown_version" => ["v1", "v2"]}, max_lengths: {} }
 
     # Create a page
     # @see https://developers.notion.com/reference/post-page

@@ -9,6 +9,7 @@ module Notion
       operation :query, :post, "/v1/agents/query", path: [], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: [], variants: [], enums: {}, max_lengths: {} }
       operation :retrieve, :get, "/v1/agents/{agent_id}", path: ["agent_id"], query: ["verbose"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
       operation :delete, :delete, "/v1/agents/{agent_id}", path: ["agent_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
+      operation :update_agent, :patch, "/v1/agents/{agent_id}", path: ["agent_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: [], variants: [], enums: {"status" => ["active", "disabled"]}, max_lengths: {} }
       operation :insights, :get, "/v1/agents/{agent_id}/insights", path: ["agent_id"], query: ["start_time", "end_time"], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: false, required: [], variants: [], enums: {}, max_lengths: {} }
       operation :update_status, :patch, "/v1/agents/{agent_id}/status", path: ["agent_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["status"], variants: [["status"]], enums: {"status" => ["active", "disabled"]}, max_lengths: {} }
       operation :update_credit_limit, :patch, "/v1/agents/{agent_id}/credit_limit", path: ["agent_id"], query: [], query_rules: { required: [], enums: {}, max_lengths: {} }, body_rules: { send_empty: true, required: ["credit_limit"], variants: [["credit_limit"]], enums: {}, max_lengths: {} }
@@ -31,6 +32,12 @@ module Notion
     def delete(agent_id:, **params, &block)
         params[:agent_id] = agent_id
       invoke_operation(:delete, params, &block)
+    end
+    # Update agent
+    # @see https://developers.notion.com/reference/notion-agent-apis/update-agent
+    def update_agent(agent_id:, **params, &block)
+        params[:agent_id] = agent_id
+      invoke_operation(:update_agent, params, &block)
     end
     # Get agent insights
     # @see https://developers.notion.com/reference/notion-agent-apis/retrieve-agent-insights
